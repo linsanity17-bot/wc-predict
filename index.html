@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F5F7FA">
+    <title>三分析师 · 世界杯预测 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#panel-predictions" class="skip-link">跳转到主要内容</a>
+
+<!-- ═══════════ Header ═══════════ -->
+<header class="header">
+    <div class="header-inner">
+        <div>
+            <div class="header-brand">
+                <div class="header-logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 6 9 6 9z"/>
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5C17 4 18 9 18 9z"/>
+                        <path d="M4 22h16"/>
+                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                    </svg>
+                </div>
+                <h1>三分析师 · <span>世界杯预测</span></h1>
+            </div>
+            <div class="header-subtitle">
+                嘉豪(战术) · 老K(量化) · 球叔(江湖)
+                <span class="sep">|</span> 3模型 × 3分析师 = 9路预测
+                <span class="sep">|</span> 体彩规则 · 500元/场
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-right-top">SPF / RQSPF / BF / JQS / BQC</div>
+            <div class="header-right-bottom">数据更新时间: <span id="update-time">--</span></div>
+        </div>
+    </div>
+</header>
+
+<!-- ═══════════ Main ═══════════ -->
+<main class="main-container">
+
+    <!-- ══════ Top Tabs ══════ -->
+    <nav class="top-tabs" id="top-tabs" role="tablist" aria-label="主功能切换">
+        <button class="top-tab" type="button" role="tab" data-panel="overview" aria-controls="panel-overview">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span>概览</span>
+        </button>
+        <button class="top-tab active" type="button" role="tab" data-panel="predictions" aria-controls="panel-predictions" aria-selected="true">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span>比赛预测</span>
+            <span class="top-tab-count" id="top-tab-count-pred">--</span>
+        </button>
+        <button class="top-tab" type="button" role="tab" data-panel="analysts" aria-controls="panel-analysts">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>分析师对比</span>
+        </button>
+    </nav>
+
+    <!-- ══════ Tab Panel: Overview ══════ -->
+    <section class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <!-- Hero row: next match + signal board -->
+        <div class="hero-row" id="hero-row"></div>
+
+        <!-- KPI Grid -->
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <!-- Model showdown: 3 cards comparing the LLMs -->
+        <div class="section-header">
+            <h2 class="section-title">模型横评</h2>
+            <span class="section-subtitle">DeepSeek vs GPT-5.1 vs Claude Opus</span>
+        </div>
+        <div class="model-showdown" id="model-showdown"></div>
+
+        <!-- Two-column: charts left, ranking right -->
+        <div class="overview-grid">
+            <div class="overview-charts-section">
+                <div class="section-header">
+                    <h2 class="section-title">收益走势</h2>
+                    <span class="section-subtitle">3 模型视角 + 3 分析师视角</span>
+                </div>
+                <div class="charts-grid" id="charts-grid"></div>
+            </div>
+            <aside class="ranking-section" id="ranking-section">
+                <h2 class="ranking-title">收益排行</h2>
+                <div id="ranking-bars"></div>
+            </aside>
+        </div>
+
+        <!-- Calendar heatmap -->
+        <div class="section-header" style="margin-top:var(--space-xl);">
+            <h2 class="section-title">近期表现</h2>
+            <span class="section-subtitle">每场盈亏 · 9 路合计</span>
+        </div>
+        <div class="heatmap-card" id="heatmap-card"></div>
+    </section>
+
+    <!-- ══════ Tab Panel: Predictions (default) ══════ -->
+    <section class="tab-panel active" id="panel-predictions" role="tabpanel" aria-labelledby="tab-predictions">
+        <!-- Stage Filter -->
+        <nav id="stage-tabs" class="tabs" aria-label="赛事阶段筛选"></nav>
+
+        <!-- Matches -->
+        <div id="matches-container">
+            <div class="skeleton-card" aria-hidden="true">
+                <div class="skeleton" style="width:40%;height:24px;margin-bottom:16px;"></div>
+                <div class="skeleton" style="width:20%;height:16px;"></div>
+                <div class="skeleton-row">
+                    <div class="skeleton skeleton-block"></div>
+                    <div class="skeleton skeleton-block"></div>
+                    <div class="skeleton skeleton-block"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════ Tab Panel: Analyst Compare ══════ -->
+    <section class="tab-panel" id="panel-analysts" role="tabpanel" aria-labelledby="tab-analysts">
+        <div class="section-header">
+            <h2 class="section-title">分析师对比</h2>
+            <span class="section-subtitle">总盈亏 · 各模型命中率 · 最近战绩</span>
+        </div>
+        <div class="analyst-compare" id="analyst-compare"></div>
+    </section>
+
+    <!-- Jump to latest -->
+    <button id="btn-latest" type="button" aria-label="跳转到最新比赛" title="跳转到最新比赛" onclick="jumpToLatest()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        <span>最新</span>
+    </button>
+
+</main>
+
+<!-- ═══════════ Footer ═══════════ -->
+<footer class="footer">
+    <p>三分析师世界杯预测系统 · AI 多模型集成预测</p>
+    <p>体彩规则 · 仅供学习研究 · 不构成投注建议</p>
+</footer>
+
+<script src="js/app.js?v=22"></script>
+</body>
+</html>
